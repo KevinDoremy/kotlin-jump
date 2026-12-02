@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kotlin Jump: the Android Studio experience in VS Code</title>
+<meta name="description" content="Fast Kotlin and Java navigation, refactoring and Android workflow for VS Code, Cursor and Windsurf. No JVM, no language server.">
+<link rel="icon" href="assets/logo.png">
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--line:#2b333d;--ink:#e8edf2;--muted:#9aa7b4;--accent:#7f52ff;--accent2:#e44857;--ok:#3fb950}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+a{color:#b7a1ff}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{padding:72px 0 40px;text-align:center}
+header img{width:84px;height:84px}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);margin:14px 0 6px;letter-spacing:-.02em}
+.tag{font-size:1.2rem;color:var(--muted);margin:0 auto 26px;max-width:640px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--panel)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:40px 0 8px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat b{display:block;font-size:1.7rem;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.9rem}
+.note{color:var(--muted);font-size:.82rem;text-align:center;margin:6px 0 0}
+section{padding:48px 0 8px}
+h2{font-size:1.6rem;margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 22px;max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#0b0f14}
+.card div{padding:14px 16px}
+.card h3{margin:0 0 4px;font-size:1.05rem}
+.card p{margin:0;color:var(--muted);font-size:.93rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.box ul{margin:8px 0 0;padding-left:1.2em}
+.box li{margin:4px 0}
+code{background:#1f2630;padding:1px 6px;border-radius:5px;font-size:.9em}
+footer{padding:48px 0 60px;color:var(--muted);font-size:.9rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="assets/logo.png" alt="Kotlin Jump logo">
+  <h1>Kotlin Jump</h1>
+  <p class="tag">The Android Studio experience for Kotlin and Java in VS Code. Fast navigation, refactoring and the full Android workflow. No JVM, no language server.</p>
+  <div class="cta">
+    <a class="btn main" href="https://marketplace.visualstudio.com/items?itemName=elumine.kotlin-jump">Install for VS Code</a>
+    <a class="btn" href="https://open-vsx.org/extension/elumine/kotlin-jump">Install for Cursor, Windsurf, VSCodium</a>
+    <a class="btn" href="https://github.com/elumine-dev/kotlin-jump">Source code (MIT)</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>117,011</b><span>downloads on Open VSX and the VS Code Marketplace</span></div>
+    <div class="stat"><b>1,235</b><span>installs on the VS Code Marketplace</span></div>
+    <div class="stat"><b>0.5 s</b><span>to index a 4,686-file Android app</span></div>
+    <div class="stat"><b>&lt; 0.1 ms</b><span>go-to-definition and references, p95</span></div>
+  </div>
+  <p class="note">Counts read on Dec 2, 2026. Open VSX downloads include updates. Benchmark: Element X Android on an Apple M3 Pro, median of 5 runs.</p>
+</header>
+
+<section>
+  <h2>What it does</h2>
+  <p class="lead">Kotlin Jump indexes your project with tree-sitter inside the editor, so a click lands on the definition right away, with no JVM to start and no background indexing to wait for.</p>
+  <div class="grid">
+    <div class="card"><img loading="lazy" src="assets/go-to-definition-poster.png" alt="Go to definition"><div><h3>Go to definition</h3><p>Kotlin, Java, Compose and R resources, across modules.</p></div></div>
+    <div class="card"><img loading="lazy" src="assets/find-usages-test-filter-poster.png" alt="Find usages"><div><h3>Find usages</h3><p>Every reference, with production code and tests kept apart.</p></div></div>
+    <div class="card"><img loading="lazy" src="assets/compose-outline-poster.png" alt="Compose outline"><div><h3>Compose outline</h3><p>The tree of composables in a file, in its own panel.</p></div></div>
+    <div class="card"><img loading="lazy" src="assets/android-run-poster.png" alt="Android run"><div><h3>Android run</h3><p>Build, install and launch on a device, with Logcat links back to the code.</p></div></div>
+    <div class="card"><img loading="lazy" src="assets/unused-resources-poster.png" alt="Unused resources"><div><h3>Dead weight</h3><p>Unused resources, dependencies and manifest entries, each one a lightbulb away from removal.</p></div></div>
+    <div class="card"><img loading="lazy" src="assets/dependency-upgrades-poster.png" alt="Dependency upgrades"><div><h3>Dependency upgrades</h3><p>Versions behind their latest stable, underlined in the catalog and build files.</p></div></div>
+  </div>
+  <p class="note" style="text-align:left;margin-top:14px">Animated demos of every feature are in the <a href="https://github.com/elumine-dev/kotlin-jump#features">README</a>.</p>
+</section>
+
+<section>
+  <h2>How it is built</h2>
+  <div class="two">
+    <div class="box">
+      <h3 style="margin:0">One author, shipped often</h3>
+      <ul>
+        <li>788 commits since March 2026, about 67,000 lines of TypeScript.</li>
+        <li>About 9,000 unit tests run in GitHub Actions on every change.</li>
+        <li>Each release ships to both the VS Code Marketplace and Open VSX.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3 style="margin:0">Ready for coding agents</h3>
+      <ul>
+        <li>A built-in MCP server with 6 tools, so Claude Code and other agents can use the symbol index.</li>
+        <li>Works in VS Code, Cursor, Windsurf, VSCodium and Gitpod.</li>
+        <li>Open source under the MIT license.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Built by <a href="https://kevindoremy.com">Kevin Doremy</a>, mobile software engineer in Montreal.
+  <a href="https://github.com/KevinDoremy">GitHub</a> · <a href="https://www.linkedin.com/in/kevindoremy">LinkedIn</a> · <a href="https://elumine.ca">Elumine</a>
+</footer>
+</div>
+</body>
+</html>
